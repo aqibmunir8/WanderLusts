@@ -12,6 +12,12 @@ app.use(methodOverride("_method"));
 
 const { listingSchemaJoi } = require("./validationSchemas");
 
+const validateListing = (req,res,next) => {
+  const { error } = listingSchemaJoi.validate(req.body);
+    if (error) { throw new ExpressError(400, error);}
+    else{ next() }
+}
+
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "/views"));
 
@@ -64,13 +70,7 @@ app.get("/listings/new", (req, res) => {
  })
 
 // Create
-app.post("/listings", asyncWrap(async (req, res) => {
-  // Validate request body
-  const { result } = listingSchemaJoi.validate(req.body);
-  if (result) {
-    throw new ExpressError(400, error.details.map(el => el.message).join(", "));
-  }
-
+app.post("/listings", validateListing, asyncWrap(async (req, res) => {
   const data = req.body.listing; // safe now
   const newListing = new listings(data);
 
@@ -94,12 +94,7 @@ app.get("/listings/:id/edit", asyncWrap(async (req, res) => {
 
 // Update Route
 
-app.put("/listings/:id",  asyncWrap( async (req, res) => {
-    const { result } = listingSchemaJoi.validate(req.body);
-    if (result) {
-      throw new ExpressError(400, error.details.map(el => el.message).join(", "));
-    }
-
+app.put("/listings/:id", validateListing, asyncWrap( async (req, res) => {
     let {id} = req.params;
     await listings.findByIdAndUpdate(id, { ...req.body.listing});
     res.redirect(`/listings/${id}`);
