@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 10px;
+      color: #333;
+    }
+    header {
+      padding: 20px;
+      text-align: center;
+      border-bottom: 1px solid #eee;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+      color: #ff385c; /* Airbnb pink */
+    }
+    header p {
+      margin: 5px 0 15px;
+      color: #555;
+    }
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 15px;
+      background: #007bff;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+    a:hover {
+      background: #0056b3;
+    }
+    li {
+        list-style-type: none;
+    }
+  </style>
+</head>
+ <header>
+    <h1>Wanderlust</h1>
+    <p>Explore the world, one listing at a time</p>
+    <a href="/listings" class="btn-create">Go to HomePage</a>
+  </header>
+<body> 
+  <h3>Oops! Something went wrong</h3>
+
+<% if (typeof errorMessages !== "undefined") { %>
+  <ul>
+    <% errorMessages.forEach(msg => { %>
+      <li><%= msg %></li>
+    <% }) %>
+  </ul>
+<% } %>
+
+
+</body>
+</html>

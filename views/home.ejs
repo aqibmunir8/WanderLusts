@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wanderlust - Listings</title>
+  <!-- <link rel="stylesheet" href="/styles.css"> -->
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      background: #fff;
+      color: #333;
+    }
+    header {
+      padding: 20px;
+      text-align: center;
+      border-bottom: 1px solid #eee;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+      color: #ff385c; /* Airbnb pink */
+    }
+    header p {
+      margin: 5px 0 15px;
+      color: #555;
+    }
+    .btn-create {
+      background: #ff385c;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.2s ease;
+    }
+    .btn-create:hover {
+      background: #e31c5f;
+    }
+
+    #listings-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 25px;
+      padding: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .listing {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      background: #fff;
+      transition: transform 0.2s ease;
+    }
+    .listing:hover {
+      transform: translateY(-5px);
+    }
+    .listing img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .listing-details {
+      padding: 15px;
+    }
+    .listing-title {
+      font-size: 1.2rem;
+      margin: 0;
+      font-weight: bold;
+      color: #222;
+    }
+    .listing-title a {
+      text-decoration: none;
+      color: inherit;
+    }
+    .listing-description {
+      font-size: 0.9rem;
+      color: #555;
+      margin: 8px 0;
+    }
+    .listing-price {
+      font-weight: bold;
+      color: #000;
+      margin: 8px 0;
+    }
+    .listing-location {
+      font-size: 0.9rem;
+      color: #777;
+    }
+    .listing-actions {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+    }
+    .btn-view, .btn-edit, .btn-delete {
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      border-radius: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-view {
+      background: #ff385c;
+      color: white;
+    }
+    .btn-view:hover {
+      background: #e31c5f;
+    }
+    .btn-edit {
+      background: #eee;
+      color: #333;
+    }
+    .btn-edit:hover {
+      background: #ddd;
+    }
+    .btn-delete {
+      background: #f56565;
+      color: white;
+      border: none;
+    }
+    .btn-delete:hover {
+      background: #e53e3e;
+    }
+    footer {
+      padding: 20px;
+      text-align: center;
+      border-top: 1px solid #eee;
+      margin-top: 40px;
+      color: #777;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+    
+  <header>
+    <h1>Wanderlust</h1>
+    <p>Explore the world, one listing at a time</p>
+    <a href="/listings/new" class="btn-create">+ Create New Listing</a>
+  </header>
+
+  <main>
+    <section id="listings-container">
+      <% for(let listing of allListings){ %>
+        <div class="listing">
+          <img src="<%= listing.image.url %>" alt="<%= listing.title %>">
+          
+          <div class="listing-details">
+            <h2 class="listing-title">
+              <a href="/listings/<%= listing._id %>"><%= listing.title %></a>
+            </h2>
+            <p class="listing-description"><%= listing.description %></p>
+            <p class="listing-price">
+              ₹<%= listing.price.toLocaleString("en-IN") %> / night
+            </p>
+            <p class="listing-location">
+              <%= listing.location %>, <%= listing.country %>
+            </p>
+            
+            <div class="listing-actions">
+              <a href="/listings/<%= listing._id %>" class="btn-view">View</a>
+              <a href="/listings/<%= listing._id %>/edit" class="btn-edit">Edit</a>
+              <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST" style="display:inline;">
+                <button type="submit" class="btn-delete">Delete</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      <% } %>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2024 Wanderlust. All rights reserved.</p>
+  </footer>
+</body>
+</html>

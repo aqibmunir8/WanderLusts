@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= Listings.title %> - Wanderlust</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body style="text-align: center;">
+
+  <header>
+    <h1>Wanderlust</h1>
+    <p>Explore the world, one listing at a time</p>
+  </header>
+<div class="back-link" style="text-align: center;">
+      <a href="/listings">← Back to all listings</a>
+    </div>
+  <main>
+    
+    <section class="listing-single">
+      <img src="<%= Listings.image.url %>" alt="<%= Listings.title %>" class="listing-image-large"/>
+      
+      <div class="listing-details">
+        <h2 class="listing-title"><%= Listings.title %></h2>
+        <p class="listing-description"><%= Listings.description %></p>
+        <p class="listing-price">
+          &#8377;<%= Listings.price.toLocaleString("en-IN") %>
+        </p>
+        <p class="listing-location">
+          <%= Listings.location %>, <%= Listings.country %>
+        </p>
+      </div>
+    </section>
+
+    
+  </main>
+ <footer>
+    <p>&copy; 2024 Wanderlust. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

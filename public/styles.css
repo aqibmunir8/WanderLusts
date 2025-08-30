@@ -1,0 +1,95 @@
+styles.css
+
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background-color: #4CAF50;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5em;
+}
+
+header p {
+    margin: 0;
+    font-size: 1.2em;
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+#listings-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    width: 100%;
+}
+
+.listing {
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.listing:hover {
+    transform: translateY(-5px);
+}
+
+.listing img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.listing-details {
+    padding: 15px;
+}
+
+.listing-title {
+    font-size: 1.5em;
+    margin: 0 0 10px;
+    color: #4CAF50;
+}
+
+.listing-description {
+    font-size: 1em;
+    margin-bottom: 10px;
+    color: #666;
+}
+
+.listing-price {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #333;
+}
+
+.listing-location {
+    font-size: 0.9em;
+    color: #999;
+}
+
+footer {
+    text-align: center;
+    padding: 0.01mm;
+    background-color: #4CAF50;
+    color: white;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+}
