@@ -6,6 +6,7 @@ const port = 3000;
 const mongoose = require("mongoose");
 const path = require("path");
 const listings = require("./models/listing.js");
+const reviews = require("./models/reviews.js")
 
 const methodOverride = require("method-override");
 app.use(methodOverride("_method"));
@@ -104,12 +105,28 @@ app.put("/listings/:id", validateListing, asyncWrap( async (req, res) => {
 // Delete Route
 app.delete("/listings/:id", asyncWrap( async (req, res) => {
     let {id} = req.params;
-    let deletedListing = await listings.findByIdAndDelete(id);
-    console.log("-----Deleted-----")
-    console.log(deletedListing);
+    let listing = await listings.findById(id);
+    const newReview = req.body.review; // safe now
+    const newListing = new reviews(data);
+
+    await newListing.save();
     res.redirect("/listings");
  }))
 
+// REviews
+// 
+app.post("/listings/:id/reviews", async (req, res) => {
+
+    let listing =  await listings.findById(req.params.id);
+
+    let newReview = new reviews(req.body.review)
+    listing.reviews.push(newReview);
+
+    await listing.save();
+    await newReview.save();
+
+    res.redirect(`/listings/${listing._id}`);
+ })
 
 
 

@@ -1,4 +1,6 @@
 const mongoose = require("mongoose");
+const { Schema } = mongoose;
+const reviews = require("./reviews");
 
 // Define the schema for a listing
 const listingSchema = new mongoose.Schema({
@@ -8,7 +10,7 @@ const listingSchema = new mongoose.Schema({
   },
   description: {
     type: String,
-    required: true
+    // required: true
   },
   image: {
     filename: {
@@ -37,7 +39,13 @@ const listingSchema = new mongoose.Schema({
   country: {
     type: String,
     required: true
-  }
+  },
+  reviews: [
+    {
+      type: Schema.Types.ObjectId,
+      ref: "Review"
+    }
+  ]
 });
 
 
