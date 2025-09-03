@@ -105,11 +105,9 @@ app.put("/listings/:id", validateListing, asyncWrap( async (req, res) => {
 // Delete Route
 app.delete("/listings/:id", asyncWrap( async (req, res) => {
     let {id} = req.params;
-    let listing = await listings.findById(id);
-    const newReview = req.body.review; // safe now
-    const newListing = new reviews(data);
-
-    await newListing.save();
+    let deletedListing = await listings.findByIdAndDelete(id);
+    console.log("-----Deleted-----")
+    console.log(deletedListing);
     res.redirect("/listings");
  }))
 
