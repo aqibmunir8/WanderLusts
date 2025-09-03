@@ -11,10 +11,16 @@ const reviews = require("./models/reviews.js")
 const methodOverride = require("method-override");
 app.use(methodOverride("_method"));
 
-const { listingSchemaJoi } = require("./validationSchemas");
+const { listingSchemaJoi, reviewSchemaJoi } = require("./validationSchemas");
 
 const validateListing = (req,res,next) => {
   const { error } = listingSchemaJoi.validate(req.body);
+    if (error) { throw new ExpressError(400, error);}
+    else{ next() }
+}
+
+const validatingReview = (req,res,next) => {
+  const { error } = reviewSchemaJoi.validate(req.body);
     if (error) { throw new ExpressError(400, error);}
     else{ next() }
 }
@@ -23,7 +29,8 @@ app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "/views"));
 
 const asyncWrap = require("./utils/WrapAsync.js")
-const ExpressError = require("./utils/ExpressError.js")
+const ExpressError = require("./utils/ExpressError.js");
+const { error } = require("console");
 
 
 app.use(express.static(path.join(__dirname, "public")))
@@ -82,7 +89,7 @@ app.post("/listings", validateListing, asyncWrap(async (req, res) => {
 // Show Single
 app.get("/listings/:id", asyncWrap(async (req, res) => {
     let {id} = req.params;
-    let Listings = await listings.findById(id);
+    let Listings = await listings.findById(id).populate("reviews");
     res.render("show.ejs", {Listings})
  }))
 
@@ -113,7 +120,7 @@ app.delete("/listings/:id", asyncWrap( async (req, res) => {
 
 // REviews
 // 
-app.post("/listings/:id/reviews", async (req, res) => {
+app.post("/listings/:id/reviews", validatingReview ,  asyncWrap(async (req, res) => {
 
     let listing =  await listings.findById(req.params.id);
 
@@ -124,12 +131,13 @@ app.post("/listings/:id/reviews", async (req, res) => {
     await newReview.save();
 
     res.redirect(`/listings/${listing._id}`);
- })
+ }))
 
 
 
 // Error handling middleware (must be after all routes)
 app.use((err, req, res, next) => {
+  console.error(err.stack);
   let{ statusCode=500, message="Something Went Wrong!"} = err;
   res.status(statusCode).render("notFound.ejs", { errorMessages: [message] });
 });

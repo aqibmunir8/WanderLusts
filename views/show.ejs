@@ -139,6 +139,31 @@
   cursor: pointer;
 }
 
+ .review-form {
+        background: #f9f9f9;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      }
+
+      .review-card {
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 10px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      }
+
+      .review-rating {
+        margin: 0;
+        font-weight: bold;
+        color: #ff385c;
+      }
+
+      .review-comment {
+        margin: 5px 0 0;
+        font-size: 0.95rem;
+      }
+
     #comment{
       margin-top: 10px;
     }
@@ -173,20 +198,42 @@
 
     <section class="listing-content2">
       <h3 class="listing-price">Reviews</h3>
-      <form action="/listings/<%= Listings._id %>/reviews" method="POST" class="needs-validation" novalidate>
-        <label for="rating">Rating</label>
-        <input type="range" name="review[rating]" id="rating" min="1" max="5" class="slider"><br>
-        <textarea name="review[comment]" id="comment" cols="50" rows="7" required></textarea> <br>
-        <div class="invalid-feedback">
-      Please provide a Your Experince.
-    </div>
-        <button type="submit" class="btn btn-edit">Submit</button>
+     <form action="/listings/<%= Listings._id %>/reviews" method="POST" class="needs-validation review-form" novalidate>
+        <div class="mb-3">
+          <label for="rating" class="form-label">Rating</label>
+          <input type="range" name="review[rating]" id="rating" min="1" max="5" class="form-range slider">
+          <small class="text-muted">Choose between 1 (worst) and 5 (best)</small>
+        </div>
+
+        <div class="mb-3">
+          <label for="comment" class="form-label">Your Comment</label>
+          <textarea name="review[comment]" id="comment" cols="50" rows="5" class="form-control" required></textarea>
+          <div class="invalid-feedback">Please add some comments for review</div>
+        </div>
+
+        <button type="submit" class="btn btn-edit">Submit Review</button>
       </form>
-      <p><%= Listings.reviews%></p>
+
+       <div class="reviews-list mt-4">
+        <h4>All Reviews</h4>
+        <% if (Listings.reviews && Listings.reviews.length > 0) { %>
+          <% for (review of Listings.reviews) { %>
+            <div class="review-card mb-3 p-3">
+              <p class="review-rating">⭐ <strong><%= review.rating %></strong> / 5</p>
+              <p class="review-comment"><%= review.comment %></p>
+            </div>
+          <% } %>
+        <% } else { %>
+          <p class="text-muted">No reviews yet. Be the first to add one!</p>
+        <% } %>
+      </div>
+      
 
     </section>
 
   </section>
+
+
   <script>
     // Example starter JavaScript for disabling form submissions if there are invalid fields
 (function () {

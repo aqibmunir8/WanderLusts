@@ -8,11 +8,18 @@ const listingSchemaJoi = Joi.object({
     image: Joi.object({
       filename: Joi.string().allow("", null), 
       url: Joi.string().uri().allow(""),
-      }),
+    }),
     location: Joi.string().required(),
     country: Joi.string().required()
   }).required()
 });
-    
-module.exports = { listingSchemaJoi };
 
+const reviewSchemaJoi = Joi.object({
+  review: Joi.object({
+    rating: Joi.number().min(1).max(5).required(),
+    comment: Joi.string().required(),
+  }).required()
+});
+
+
+module.exports = { listingSchemaJoi, reviewSchemaJoi };
