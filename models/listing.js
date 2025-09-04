@@ -48,6 +48,12 @@ const listingSchema = new mongoose.Schema({
   ]
 });
 
+listingSchema.post("findOneAndDelete", async(listing) => {
+    if(listing){
+      await reviews.deleteMany({_id: {$in: listing.reviews}});
+    }
+});
+
 
 // Create a Mongoose model for the schema
 const Listing = mongoose.model("Listing", listingSchema);

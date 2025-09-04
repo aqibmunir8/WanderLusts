@@ -214,19 +214,26 @@
         <button type="submit" class="btn btn-edit">Submit Review</button>
       </form>
 
-       <div class="reviews-list mt-4">
-        <h4>All Reviews</h4>
-        <% if (Listings.reviews && Listings.reviews.length > 0) { %>
-          <% for (review of Listings.reviews) { %>
-            <div class="review-card mb-3 p-3">
-              <p class="review-rating">⭐ <strong><%= review.rating %></strong> / 5</p>
-              <p class="review-comment"><%= review.comment %></p>
-            </div>
-          <% } %>
-        <% } else { %>
-          <p class="text-muted">No reviews yet. Be the first to add one!</p>
-        <% } %>
+      <div class="reviews-list mt-4">
+  <h4>All Reviews</h4>
+  <% if (Listings.reviews && Listings.reviews.length > 0) { %>
+    <% for (review of Listings.reviews) { %>
+      <div class="review-card mb-3 p-3">
+        <p class="review-rating">⭐ <strong><%= review.rating %></strong> / 5</p>
+        <p class="review-comment"><%= review.comment %></p>
+
+        <!-- Delete Review Button -->
+        <form action="/listings/<%= Listings._id %>/reviews/<%= review._id %>?_method=DELETE" 
+              method="POST" style="display:inline;">
+          <button type="submit" class="btn btn-delete btn-sm mt-2">Delete</button>
+        </form>
       </div>
+      <% } %>
+    <% } else { %>
+      <p class="text-muted">No reviews yet. Be the first to add one!</p>
+    <% } %>
+  </div>
+
       
 
     </section>

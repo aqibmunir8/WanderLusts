@@ -64,14 +64,14 @@ app.get("/", (req, res) => {
     res.redirect("/listings");
  })
 
-// c R ud  -> Read
+// c R ud  -> HomePage -> Listings
  app.get("/listings", asyncWrap( async (req, res) => {
     let allListings = await listings.find({});
     res.render("home.ejs", {allListings})
     // res.send(allListings);
  }));
 
- // Create
+ // Show
 app.get("/listings/new", (req, res) => {
     // console.log("Hello")
     res.render("new.ejs")
@@ -118,8 +118,8 @@ app.delete("/listings/:id", asyncWrap( async (req, res) => {
     res.redirect("/listings");
  }))
 
-// REviews
-// 
+// REviews -------------------------------------------------------------------------
+// Create -> Post
 app.post("/listings/:id/reviews", validatingReview ,  asyncWrap(async (req, res) => {
 
     let listing =  await listings.findById(req.params.id);
@@ -132,6 +132,22 @@ app.post("/listings/:id/reviews", validatingReview ,  asyncWrap(async (req, res)
 
     res.redirect(`/listings/${listing._id}`);
  }))
+
+ // Delete
+app.delete(
+  "/listings/:id/reviews/:reviewId", 
+  asyncWrap(async (req, res)=>{
+  let { id, reviewId } = req.params;
+
+    // 1. Remove review reference from the listing
+    await listings.findByIdAndUpdate(id, { $pull: { reviews: reviewId } });
+
+    // 2. Delete the review itself
+    await reviews.findByIdAndDelete(reviewId);
+
+    // 3. Redirect back to the listing
+    res.redirect(`/listings/${id}`);
+}));
 
 
 
