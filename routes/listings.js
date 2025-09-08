@@ -5,6 +5,7 @@ const { listingSchemaJoi } = require("../validationSchemas");
 const asyncWrap = require("../utils/WrapAsync");
 const ExpressError = require("../utils/ExpressError");
 
+
 // Middleware for validation
 const validateListing = (req, res, next) => {
   const { error } = listingSchemaJoi.validate(req.body);
@@ -28,6 +29,7 @@ router.post("/", validateListing, asyncWrap(async (req, res) => {
   const data = req.body.listing;
   const newListing = new listings(data);
   await newListing.save();
+  req.flash("success", "New Listing Created")
   res.redirect("/listings");
 }));
 
@@ -51,6 +53,7 @@ router.get("/:id/edit", asyncWrap(async (req, res) => {
 router.put("/:id", validateListing, asyncWrap(async (req, res) => {
   let { id } = req.params;
   await listings.findByIdAndUpdate(id, { ...req.body.listing });
+  req.flash("success", "Listing Updated!")
   res.redirect(`/listings/${id}`);
 }));
 
@@ -58,6 +61,7 @@ router.put("/:id", validateListing, asyncWrap(async (req, res) => {
 router.delete("/:id", asyncWrap(async (req, res) => {
   let { id } = req.params;
   await listings.findByIdAndDelete(id);
+  req.flash("success", "Listing Deleted")
   res.redirect("/listings");
 }));
 

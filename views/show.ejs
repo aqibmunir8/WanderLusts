@@ -174,10 +174,12 @@
   <header>
     <h1>Wanderlust</h1>
   </header>
+  
 
   <div class="back-link">
     <a href="/listings">← Back to all listings</a>
   </div>
+    <%- include("layouts/_flash.ejs") %>
 
   <div class="listing-hero">
     <img src="<%= Listings.image.url %>" alt="<%= Listings.title %>">
