@@ -4,6 +4,7 @@ const listings = require("../models/listing");
 const { listingSchemaJoi } = require("../validationSchemas");
 const asyncWrap = require("../utils/WrapAsync");
 const ExpressError = require("../utils/ExpressError");
+const mongoose = require("mongoose");
 
 
 // Middleware for validation
@@ -33,19 +34,41 @@ router.post("/", validateListing, asyncWrap(async (req, res) => {
   res.redirect("/listings");
 }));
 
-// Show single
 router.get("/:id", asyncWrap(async (req, res) => {
   let { id } = req.params;
+
+  // ✅ Validate ID first
+  if (!mongoose.isValidObjectId(id)) {
+    console.log("Hello123");
+    req.flash("error", "Invalid Listing ID");
+    return res.redirect("/listings");
+  }
   let Listings = await listings.findById(id).populate("reviews");
-  if (!Listings) throw new ExpressError(404, "Listing not found");
+  if (!Listings) {
+    console.log("Hello123");
+    req.flash("error", "This Listing does not exist");
+    return res.redirect("/listings");
+  }
   res.render("show.ejs", { Listings });
 }));
 
 // Edit form
 router.get("/:id/edit", asyncWrap(async (req, res) => {
   let { id } = req.params;
+
+  // ✅ Validate ID first
+  if (!mongoose.isValidObjectId(id)) {
+    console.log("Hello123");
+    req.flash("error", "Invalid Listing ID");
+    return res.redirect("/listings");
+  }
+
   let listing = await listings.findById(id);
-  if (!listing) throw new ExpressError(404, "Listing not found");
+  if (!listing) {
+  console.log("Hello123");
+  req.flash("error", "This Listing does not exist");
+  return res.redirect("/listings");
+}
   res.render("edit.ejs", { listing });
 }));
 
