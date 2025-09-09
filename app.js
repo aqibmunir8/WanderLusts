@@ -5,7 +5,12 @@ const mongoose = require("mongoose");
 const methodOverride = require("method-override");
 const session = require("express-session");
 const flash = require("connect-flash");
+const passport = require("passport");
+const LocalStrategy = require("passport-local");
 
+const User = require("./models/user.js")
+
+const userRouter = require("./routes/user.js")
 const listingsRouter = require("./routes/listings");
 const reviewsRouter = require("./routes/reviews");
 const ExpressError = require("./utils/ExpressError");
@@ -42,8 +47,20 @@ const sessionConfig = {
   name: "wanderlust.sid"    // custom session cookie name (instead of connect.sid)
 };
 
+// Session middleware
 app.use(session(sessionConfig));
 app.use(flash());
+
+// Initialize passport
+app.use(passport.initialize());
+app.use(passport.session());
+
+// Telling passport to use local strategy with User model
+passport.use(new LocalStrategy(User.authenticate()));
+
+// Serialize & deserialize users
+passport.serializeUser(User.serializeUser());
+passport.deserializeUser(User.deserializeUser());
 
 // Middleware to make flash messages available in views
 app.use((req, res, next) => {
@@ -55,6 +72,17 @@ app.use((req, res, next) => {
 // ---------------------- Routes ----------------------
 app.get("/", (req, res) => res.redirect("/listings"));
 
+app.get("/demo-user", async(req, res) => {
+  let fakeUser = new User({
+    email : "jonasabraham@gmail.com",
+    username : "jonas"
+  })
+
+  let registeredUser = await User.register(fakeUser, "HelloWorld");
+  res.send(registeredUser);
+})
+
+app.use("/", userRouter);
 app.use("/listings", listingsRouter);
 app.use("/listings/:id/reviews", reviewsRouter);
 
