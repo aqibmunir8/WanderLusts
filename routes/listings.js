@@ -1,11 +1,13 @@
 const express = require("express");
 const router = express.Router();
+const passport = require("passport")
 const listings = require("../models/listing");
 const { listingSchemaJoi } = require("../validationSchemas");
 const asyncWrap = require("../utils/WrapAsync");
 const ExpressError = require("../utils/ExpressError");
 const mongoose = require("mongoose");
 
+const {isLoggedIn} = require("../middleware");
 
 // Middleware for validation
 const validateListing = (req, res, next) => {
@@ -17,16 +19,17 @@ const validateListing = (req, res, next) => {
 // Home (all listings)
 router.get("/", asyncWrap(async (req, res) => {
   let allListings = await listings.find({});
-  res.render("home.ejs", { allListings });
+  res.render("./listings/home.ejs", { allListings });
 }));
 
 // New form
-router.get("/new", (req, res) => {
-  res.render("new.ejs");
+router.get("/new", isLoggedIn ,(req, res) => {
+  console.log(req.user);
+  res.render("./listings/new.ejs");
 });
 
 // Create
-router.post("/", validateListing, asyncWrap(async (req, res) => {
+router.post("/", validateListing, isLoggedIn , asyncWrap(async (req, res) => {
   const data = req.body.listing;
   const newListing = new listings(data);
   await newListing.save();
@@ -49,11 +52,11 @@ router.get("/:id", asyncWrap(async (req, res) => {
     req.flash("error", "This Listing does not exist");
     return res.redirect("/listings");
   }
-  res.render("show.ejs", { Listings });
+  res.render("./listings/show.ejs", { Listings });
 }));
 
 // Edit form
-router.get("/:id/edit", asyncWrap(async (req, res) => {
+router.get("/:id/edit",  isLoggedIn ,asyncWrap(async (req, res) => {
   let { id } = req.params;
 
   // ✅ Validate ID first
@@ -69,11 +72,11 @@ router.get("/:id/edit", asyncWrap(async (req, res) => {
   req.flash("error", "This Listing does not exist");
   return res.redirect("/listings");
 }
-  res.render("edit.ejs", { listing });
+  res.render("./listings/edit.ejs", { listing });
 }));
 
 // Update
-router.put("/:id", validateListing, asyncWrap(async (req, res) => {
+router.put("/:id",  isLoggedIn , validateListing, asyncWrap(async (req, res) => {
   let { id } = req.params;
   await listings.findByIdAndUpdate(id, { ...req.body.listing });
   req.flash("success", "Listing Updated!")
@@ -81,7 +84,7 @@ router.put("/:id", validateListing, asyncWrap(async (req, res) => {
 }));
 
 // Delete
-router.delete("/:id", asyncWrap(async (req, res) => {
+router.delete("/:id", isLoggedIn , asyncWrap(async (req, res) => {
   let { id } = req.params;
   await listings.findByIdAndDelete(id);
   req.flash("success", "Listing Deleted")

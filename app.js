@@ -69,18 +69,10 @@ app.use((req, res, next) => {
   next();
 });
 
+
 // ---------------------- Routes ----------------------
 app.get("/", (req, res) => res.redirect("/listings"));
 
-app.get("/demo-user", async(req, res) => {
-  let fakeUser = new User({
-    email : "jonasabraham@gmail.com",
-    username : "jonas"
-  })
-
-  let registeredUser = await User.register(fakeUser, "HelloWorld");
-  res.send(registeredUser);
-})
 
 app.use("/", userRouter);
 app.use("/listings", listingsRouter);

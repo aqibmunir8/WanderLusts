@@ -4,9 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Wanderlust - Listings</title>
-   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-  <!-- <link rel="stylesheet" href="/styles.css"> -->
   <style>
     body {
       font-family: 'Arial', sans-serif;
@@ -14,33 +13,6 @@
       background: #fff;
       color: #333;
     }
-    header {
-      padding: 20px;
-      text-align: center;
-      border-bottom: 1px solid #eee;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 2rem;
-      color: #ff385c; /* Airbnb pink */
-    }
-    header p {
-      margin: 5px 0 15px;
-      color: #555;
-    }
-    .btn-create {
-      background: #ff385c;
-      color: white;
-      padding: 10px 18px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: bold;
-      transition: background 0.2s ease;
-    }
-    .btn-create:hover {
-      background: #e31c5f;
-    }
-
     #listings-container {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -127,24 +99,13 @@
     .btn-delete:hover {
       background: #e53e3e;
     }
-    footer {
-      padding: 20px;
-      text-align: center;
-      border-top: 1px solid #eee;
-      margin-top: 40px;
-      color: #777;
-      font-size: 0.9rem;
-    }
   </style>
 </head>
 <body>
     
-  <header>
-    <h1>Wanderlust</h1>
-    <p>Explore the world, one listing at a time</p>
-    <a href="/listings/new" class="btn-create">+ Create New Listing</a>
-  </header>
-  <%- include("layouts/_flash.ejs") %>
+  <%- include("../includes/navbar") %>
+  <%- include("../layouts/_flash") %>
+
   <main> 
     <section id="listings-container">
       <% for(let listing of allListings){ %>
@@ -176,8 +137,6 @@
     </section>
   </main>
 
-  <footer>
-    <p>&copy; 2024 Wanderlust. All rights reserved.</p>
-  </footer>
+  <%- include("../includes/footbar") %>
 </body>
 </html>
