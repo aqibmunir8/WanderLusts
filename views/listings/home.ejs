@@ -104,9 +104,10 @@
 <body>
     
   <%- include("../includes/navbar") %>
-  <%- include("../layouts/_flash") %>
+  
 
   <main> 
+    <%- include("../layouts/_flash") %>
     <section id="listings-container">
       <% for(let listing of allListings){ %>
         <div class="listing">

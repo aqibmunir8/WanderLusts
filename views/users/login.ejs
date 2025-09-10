@@ -35,8 +35,9 @@
     <h1>Wanderlust</h1>
     <p>Explore the world, one listing at a time</p>
   </header>
-  <%- include("../layouts/_flash.ejs") %>
+ 
   <div class="container mt-5">
+     <%- include("../layouts/_flash.ejs") %>
     <div class="row justify-content-center">
       <div class="col-md-6">
 
@@ -87,29 +88,8 @@
 
 
 
-     <script>
-      // Example starter JavaScript for disabling form submissions if there are invalid fields
-(function () {
-  'use strict'
-
-  // Fetch all the forms we want to apply custom Bootstrap validation styles to
-  var forms = document.querySelectorAll('.needs-validation')
-
-  // Loop over them and prevent submission
-  Array.prototype.slice.call(forms)
-    .forEach(function (form) {
-      form.addEventListener('submit', function (event) {
-        if (!form.checkValidity()) {
-          event.preventDefault()
-          event.stopPropagation()
-        }
-
-        form.classList.add('was-validated')
-      }, false)
-    })
-})()
-    </script>
-
+    <%- include("../includes/footbar") %>
+    <script src="/js/validate.js"></script>
     
 </body>
 </html>
