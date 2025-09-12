@@ -2,19 +2,11 @@ const express = require("express");
 const router = express.Router();
 const passport = require("passport")
 const listings = require("../models/listing");
-const { listingSchemaJoi } = require("../validationSchemas");
 const asyncWrap = require("../utils/WrapAsync");
-const ExpressError = require("../utils/ExpressError");
 const mongoose = require("mongoose");
 
-const {isLoggedIn} = require("../middleware");
+const {isLoggedIn, isOwner, validateListing} = require("../middleware");
 
-// Middleware for validation
-const validateListing = (req, res, next) => {
-  const { error } = listingSchemaJoi.validate(req.body);
-  if (error) throw new ExpressError(400, error);
-  next();
-};
 
 // Home (all listings)
 router.get("/", asyncWrap(async (req, res) => {
@@ -32,13 +24,17 @@ router.get("/new", isLoggedIn ,(req, res) => {
 router.post("/", validateListing, isLoggedIn , asyncWrap(async (req, res) => {
   const data = req.body.listing;
   const newListing = new listings(data);
+  newListing.owner = req.user._id;
   await newListing.save();
   req.flash("success", "New Listing Created")
   res.redirect("/listings");
 }));
 
+// Show
 router.get("/:id", asyncWrap(async (req, res) => {
   let { id } = req.params;
+
+
 
   // ✅ Validate ID first
   if (!mongoose.isValidObjectId(id)) {
@@ -46,9 +42,8 @@ router.get("/:id", asyncWrap(async (req, res) => {
     req.flash("error", "Invalid Listing ID");
     return res.redirect("/listings");
   }
-  let Listings = await listings.findById(id).populate("reviews");
+  let Listings = await listings.findById(id).populate("reviews").populate("owner");
   if (!Listings) {
-    console.log("Hello123");
     req.flash("error", "This Listing does not exist");
     return res.redirect("/listings");
   }
@@ -56,35 +51,43 @@ router.get("/:id", asyncWrap(async (req, res) => {
 }));
 
 // Edit form
-router.get("/:id/edit",  isLoggedIn ,asyncWrap(async (req, res) => {
+router.get("/:id/edit", isLoggedIn, isOwner , asyncWrap(async (req, res) => {
   let { id } = req.params;
 
-  // ✅ Validate ID first
+  // 1️⃣ Validate ID format
   if (!mongoose.isValidObjectId(id)) {
-    console.log("Hello123");
     req.flash("error", "Invalid Listing ID");
     return res.redirect("/listings");
   }
 
+  // 2️⃣ Try finding the listing
   let listing = await listings.findById(id);
+
+  // 3️⃣ Listing existence check
   if (!listing) {
-  console.log("Hello123");
-  req.flash("error", "This Listing does not exist");
-  return res.redirect("/listings");
-}
+    req.flash("error", "This Listing does not exist");
+    return res.redirect("/listings");
+  }
+
+  // 5️⃣ Render edit form
   res.render("./listings/edit.ejs", { listing });
 }));
 
+
+
+
+
 // Update
-router.put("/:id",  isLoggedIn , validateListing, asyncWrap(async (req, res) => {
+router.put("/:id",  isLoggedIn , validateListing,  isOwner ,  asyncWrap(async (req, res) => {
   let { id } = req.params;
+
   await listings.findByIdAndUpdate(id, { ...req.body.listing });
   req.flash("success", "Listing Updated!")
   res.redirect(`/listings/${id}`);
 }));
 
 // Delete
-router.delete("/:id", isLoggedIn , asyncWrap(async (req, res) => {
+router.delete("/:id", isLoggedIn ,  isOwner , asyncWrap(async (req, res) => {
   let { id } = req.params;
   await listings.findByIdAndDelete(id);
   req.flash("success", "Listing Deleted")

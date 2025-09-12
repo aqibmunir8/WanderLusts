@@ -188,16 +188,19 @@
 
   <section class="listing-content">
     <h2 class="listing-title"><%= Listings.title %></h2>
+    <p class="listing-username">Owned by <%= Listings.owner.username %></p>
     <p class="listing-location"><%= Listings.location %>, <%= Listings.country %></p>
     <p class="listing-description"><%= Listings.description %></p>
     <p class="listing-price">₹<%= Listings.price.toLocaleString("en-IN") %> / night</p>
 
+    <% if(currUser && currUser._id.equals(Listings.owner._id)){ %>
     <div class="listing-actions">
       <a href="/listings/<%= Listings._id %>/edit" class="btn btn-edit">Edit</a>
       <form action="/listings/<%= Listings._id %>?_method=DELETE" method="POST" style="display:inline;">
         <button type="submit" class="btn btn-delete">Delete</button>
       </form>
     </div>
+    <% } %>
 
     <section class="listing-content2">
       <h3 class="listing-price">Reviews</h3>

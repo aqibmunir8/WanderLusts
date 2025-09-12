@@ -2,16 +2,9 @@ const express = require("express");
 const router = express.Router({ mergeParams: true }); // mergeParams needed for :id from parent route
 const listings = require("../models/listing");
 const reviews = require("../models/reviews");
-const { reviewSchemaJoi } = require("../validationSchemas");
 const asyncWrap = require("../utils/WrapAsync");
 const ExpressError = require("../utils/ExpressError");
-
-// Middleware for validation
-const validateReview = (req, res, next) => {
-  const { error } = reviewSchemaJoi.validate(req.body);
-  if (error) throw new ExpressError(400, error);
-  next();
-};
+const {validateReview} = require("../middleware");
 
 // Create review
 router.post("/", validateReview, asyncWrap(async (req, res) => {

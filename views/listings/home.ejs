@@ -127,10 +127,12 @@
             
             <div class="listing-actions">
               <a href="/listings/<%= listing._id %>" class="btn-view">View</a>
+              <% if (currUser && currUser._id.equals(listing.owner._id)) { %>
               <a href="/listings/<%= listing._id %>/edit" class="btn-edit">Edit</a>
               <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST" style="display:inline;">
                 <button type="submit" class="btn-delete">Delete</button>
               </form>
+                <% } %>
             </div>
           </div>
         </div>
