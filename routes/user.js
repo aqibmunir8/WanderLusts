@@ -2,7 +2,8 @@ const express = require("express");
 const router = express.Router();
 const User = require("../models/user");
 const WrapAsync = require("../utils/WrapAsync");
-const passport = require("passport")
+const passport = require("passport");
+const { saveRedirectUrl } = require("../middleware");
 
 //  SignUp User 
 
@@ -35,13 +36,15 @@ router.get("/login", async(req, res) =>{
 
 router.post(
   "/login", 
+  saveRedirectUrl,
   passport.authenticate('local',{
     failureRedirect: '/login',
     failureFlash: true,
   }), 
   async(req, res) =>{
     req.flash("success", "Welcome back to Wanderlust");
-    res.redirect("/listings");
+    let redirectUrl = res.locals.redirectUrl ||   "/listings";
+    res.redirect(redirectUrl); 
 })
 
 // Logout
