@@ -1,4 +1,6 @@
 const mongoose = require("mongoose");
+const { Schema } = mongoose;
+
 
 const reviewsSchema = new mongoose.Schema({
     comment: String,
@@ -10,7 +12,11 @@ const reviewsSchema = new mongoose.Schema({
     createAt : {
         type : Date,
         default: Date.now()
-    }
+    },
+    author: {
+    type: Schema.Types.ObjectId,
+    ref: "User"
+}
 })
 
 module.exports = mongoose.model("Review", reviewsSchema);

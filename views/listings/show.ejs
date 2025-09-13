@@ -202,7 +202,9 @@
     </div>
     <% } %>
 
+
     <section class="listing-content2">
+          <% if(currUser){ %>
       <h3 class="listing-price">Reviews</h3>
      <form action="/listings/<%= Listings._id %>/reviews" method="POST" class="needs-validation review-form" novalidate>
         <div class="mb-3">
@@ -219,12 +221,14 @@
 
         <button type="submit" class="btn btn-edit">Submit Review</button>
       </form>
+         <% } %>
 
       <div class="reviews-list mt-4">
   <h4>All Reviews</h4>
   <% if (Listings.reviews && Listings.reviews.length > 0) { %>
     <% for (review of Listings.reviews) { %>
       <div class="review-card mb-3 p-3">
+        <p class="review-author"><strong>@<%= review.author.username %></strong> </p>
         <p class="review-rating">⭐ <strong><%= review.rating %></strong> / 5</p>
         <p class="review-comment"><%= review.comment %></p>
 

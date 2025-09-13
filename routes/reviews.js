@@ -4,14 +4,16 @@ const listings = require("../models/listing");
 const reviews = require("../models/reviews");
 const asyncWrap = require("../utils/WrapAsync");
 const ExpressError = require("../utils/ExpressError");
-const {validateReview} = require("../middleware");
+const {validateReview, isLoggedIn, isReviewAuthor} = require("../middleware");
 
 // Create review
-router.post("/", validateReview, asyncWrap(async (req, res) => {
+router.post("/", isLoggedIn, validateReview, asyncWrap(async (req, res) => {
   let listing = await listings.findById(req.params.id);
   if (!listing) throw new ExpressError(404, "Listing not found");
 
   let newReview = new reviews(req.body.review);
+  newReview.author = req.user._id;
+  console.log(newReview)  // and we can print out review
   listing.reviews.push(newReview);
 
   await listing.save();
@@ -21,7 +23,7 @@ router.post("/", validateReview, asyncWrap(async (req, res) => {
 }));
 
 // Delete review
-router.delete("/:reviewId", asyncWrap(async (req, res) => {
+router.delete("/:reviewId", isLoggedIn, isReviewAuthor,asyncWrap(async (req, res) => {
   let { id, reviewId } = req.params;
 
   await listings.findByIdAndUpdate(id, { $pull: { reviews: reviewId } });

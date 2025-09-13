@@ -42,7 +42,14 @@ router.get("/:id", asyncWrap(async (req, res) => {
     req.flash("error", "Invalid Listing ID");
     return res.redirect("/listings");
   }
-  let Listings = await listings.findById(id).populate("reviews").populate("owner");
+  let Listings = await listings.findById(id)
+  .populate({
+    path: "reviews",
+    populate: {
+      path: "author",
+    }
+  }).populate("owner");
+  console.log(Listings);
   if (!Listings) {
     req.flash("error", "This Listing does not exist");
     return res.redirect("/listings");
