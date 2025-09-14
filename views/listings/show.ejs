@@ -231,12 +231,13 @@
         <p class="review-author"><strong>@<%= review.author.username %></strong> </p>
         <p class="review-rating">⭐ <strong><%= review.rating %></strong> / 5</p>
         <p class="review-comment"><%= review.comment %></p>
-
+        <% if(currUser && currUser._id.equals(review.author._id)){ %>
         <!-- Delete Review Button -->
         <form action="/listings/<%= Listings._id %>/reviews/<%= review._id %>?_method=DELETE" 
               method="POST" style="display:inline;">
           <button type="submit" class="btn btn-delete btn-sm mt-2">Delete</button>
         </form>
+         <% } %>
       </div>
       <% } %>
     <% } else { %>
