@@ -5,26 +5,28 @@ const passport = require("passport");
 const { saveRedirectUrl } = require("../middleware");
 
 const usersController = require("../controller/usersController");
+const { route } = require("./listings");
 
 //  SignUp User 
-
-router.get("/signup", usersController.renderSignupForm)
-
-router.post("/signup", WrapAsync(usersController.signup))
+router
+.route("/signup")
+.get(usersController.renderSignupForm)
+.post(WrapAsync(usersController.signup))
 
 //  Login User
-
-router.get("/login", usersController.renderLoginForm);
-
-router.post(
-  "/login", 
+router
+.route("/login")
+.get(usersController.renderLoginForm)
+.post( 
   saveRedirectUrl,
   passport.authenticate('local',{
     failureRedirect: '/login',
     failureFlash: true,
   }), 
   usersController.login
-  )
+  );
+
+
 
 // Logout
 

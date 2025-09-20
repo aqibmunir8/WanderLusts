@@ -5,27 +5,32 @@ const {isLoggedIn, isOwner, validateListing} = require("../middleware");
 
 const listingController = require("../controller/listingsController")
 
-// Home (all listings)
-router.get("/", asyncWrap(listingController.index));
+const multer  = require('multer')
+const upload = multer({ dest: 'uploads/' })
 
+router
+    .route("/")
+    .get(asyncWrap(listingController.index)) 
+    // .post(validateListing, isLoggedIn , asyncWrap(listingController.createListing));  // Create
+    .post(  upload.single('listing[image][url]'), (req, res) => {
+        res.send(req.body);
+    })
 
 // New Route
 router.get("/new", isLoggedIn , listingController.renderNewForm);
-  
-// Create
-router.post("/", validateListing, isLoggedIn , asyncWrap(listingController.createListing));
 
-// Show Route
-router.get("/:id", asyncWrap(listingController.showListing));
+router
+    .route("/:id")
+    // Show Route
+    .get(asyncWrap(listingController.showListing))
+    // Update
+    .put(isLoggedIn , validateListing,  isOwner ,  asyncWrap(listingController.udpateListing))
+    // Delete
+    .delete( isLoggedIn ,  isOwner , asyncWrap(listingController.destroyListing));
+
 
 // Edit form
 router.get("/:id/edit", isLoggedIn, isOwner , asyncWrap(listingController.renderEditForm));
-
-// Update
-router.put("/:id",  isLoggedIn , validateListing,  isOwner ,  asyncWrap(listingController.udpateListing));
-
-// Delete
-router.delete("/:id", isLoggedIn ,  isOwner , asyncWrap(listingController.destroyListing));
 
 
 module.exports = router;
