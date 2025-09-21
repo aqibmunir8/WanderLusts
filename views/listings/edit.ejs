@@ -49,7 +49,7 @@
 
   <div class="edit-container">
     <h3>Edit Listing</h3>
-    <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" class="needs-validation" novalidate>
+    <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" class="needs-validation" novalidate enctype="multipart/form-data">
       
       <div class="mb-3">
         <label for="title" class="form-label">Title</label>
@@ -62,8 +62,13 @@
       </div>
 
       <div class="mb-3">
-        <label for="image" class="form-label">Image URL</label>
-        <input name="listing[image][url]" id="image" value="<%= listing.image.url %>" type="text" class="form-control">
+
+        <img src="<%= originalImageUrl%>" alt="<%=listing.title%>">
+      </div>
+
+      <div class="mb-3">
+        <label for="image" class="form-label">Upload New Image</label>
+        <input name="listing[image][url]" id="image" type="file" class="form-control">
       </div>
 
       <div class="mb-3">
