@@ -9,6 +9,7 @@ const path = require("path");
 const mongoose = require("mongoose");
 const methodOverride = require("method-override");
 const session = require("express-session");
+const MongoStore = require('connect-mongo');
 const flash = require("connect-flash");
 const passport = require("passport");
 const LocalStrategy = require("passport-local");
@@ -31,16 +32,33 @@ app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
 // ---------------------- DB Connection ----------------------
+
+const dbUrl = process.env.ATLASDB_URL;
+
 async function main() {
-  await mongoose.connect("mongodb://127.0.0.1:27017/wanderlust");
+  await mongoose.connect(dbUrl);
 }
 main()
   .then(() => console.log("✅ MongoDB Connected"))
   .catch(err => console.log(err));
 
-// ---------------------- Session Config ----------------------
+  // ---------------------- Session Config ----------------------
+
+const store = MongoStore.create({
+  mongoUrl: dbUrl,
+  crypto: {
+    secret: process.env.SECRET,
+  },
+  touchAfter: 24 * 3600, // time period in seconds
+})
+
+store.on("error", ()=>{
+  console.log("Error in Mongo Session Store", err);
+})
+
 const sessionConfig = {
-  secret: "SuperSecretSessionKey", // change in production
+  store,   // -->  store : store,
+  secret: process.env.SECRET,
   resave: false,
   saveUninitialized: true,
   cookie: {
@@ -51,6 +69,7 @@ const sessionConfig = {
   },
   name: "wanderlust.sid"    // custom session cookie name (instead of connect.sid)
 };
+
 
 // Session middleware
 app.use(session(sessionConfig));
@@ -95,6 +114,7 @@ app.use((req, res) => {
   res.status(404).render("notFound.ejs", { errorMessages: ["Page Not Found"] });
 });
 
-app.listen(3000, () => {
-  console.log("🚀 Server running on port 3000");
+const port = process.env.PORT || 3000;
+app.listen(port, () => {
+  console.log(`🚀 Server running on port ${port}`);
 });
